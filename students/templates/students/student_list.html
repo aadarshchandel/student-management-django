@@ -1,0 +1,55 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-9">
+                <input type="text" name="q" value="{{ query }}" class="form-control"
+                       placeholder="Search by name, roll number or email">
+            </div>
+            <div class="col-md-3 d-grid d-md-flex gap-2">
+                <button class="btn btn-primary" type="submit">Search</button>
+                <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+
+        <p class="text-muted">Total students: <strong>{{ total }}</strong></p>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ s.roll_number }}</td>
+                        <td>{{ s.full_name }}</td>
+                        <td>{{ s.get_course_display }}</td>
+                        <td>{{ s.email }}</td>
+                        <td>{{ s.phone }}</td>
+                        <td class="text-center">
+                            <a href="{% url 'student_detail' s.pk %}" class="btn btn-sm btn-info">View</a>
+                            <a href="{% url 'student_update' s.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{% url 'student_delete' s.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No students found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

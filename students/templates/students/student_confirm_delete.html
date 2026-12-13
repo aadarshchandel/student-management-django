@@ -1,0 +1,16 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<div class="card border-danger shadow-sm">
+    <div class="card-body text-center">
+        <h4 class="text-danger">Delete Student?</h4>
+        <p>Are you sure you want to delete <strong>{{ student.full_name }}</strong>
+           ({{ student.roll_number }})?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

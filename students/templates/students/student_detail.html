@@ -1,0 +1,22 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">{{ student.full_name }}</h4>
+    </div>
+    <div class="card-body">
+        <table class="table table-borderless">
+            <tr><th width="200">Roll Number</th><td>{{ student.roll_number }}</td></tr>
+            <tr><th>Email</th><td>{{ student.email }}</td></tr>
+            <tr><th>Phone</th><td>{{ student.phone }}</td></tr>
+            <tr><th>Course</th><td>{{ student.get_course_display }}</td></tr>
+            <tr><th>Date of Birth</th><td>{{ student.date_of_birth }}</td></tr>
+            <tr><th>Address</th><td>{{ student.address|default:"-" }}</td></tr>
+            <tr><th>Admission Date</th><td>{{ student.admission_date }}</td></tr>
+        </table>
+        <a href="{% url 'student_update' student.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'student_list' %}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}
